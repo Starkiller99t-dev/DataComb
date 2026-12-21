@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - run: pip install -r backend/requirements-dev.txt
       - run: ruff check backend evaluation frontend/tests scripts
@@ -45,7 +45,7 @@ jobs:
       TDB_TEST_REDIS_URL: redis://127.0.0.1:6379/0
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
       - run: pip install -r backend/requirements-dev.txt
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - run: pip install -r backend/requirements-dev.txt
       # Exits non-zero if any of the 62 questions is wrong or not deterministic.
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - run: pip install -r backend/requirements-dev.txt
       # 10 corrupted files, scored cell by cell against clean originals. Fails if accuracy drops below 99.8%
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
