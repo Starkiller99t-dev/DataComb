@@ -21,7 +21,7 @@ HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 \
 CMD ["uvicorn", "backend.main:app_factory", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--no-server-header", "--proxy-headers", "--forwarded-allow-ips", "*"]
 
 # ---------------------------------------------------------------- frontend build
-FROM node:22-alpine AS web-build
+FROM node:26-alpine AS web-build
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
