@@ -29,7 +29,7 @@ COPY frontend ./
 RUN npm run build
 
 # ---------------------------------------------------------------- web (static files + reverse proxy)
-FROM nginx:1.27-alpine AS web
+FROM nginx:1.31-alpine AS web
 COPY infrastructure/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=web-build /web/dist /usr/share/nginx/html
 EXPOSE 80
