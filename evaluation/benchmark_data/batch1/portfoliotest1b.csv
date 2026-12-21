@@ -1,0 +1,46 @@
+order_id,customer_code,order_date,product_category,order_status,quantity,unit_price,payment_method,shipping_region,is_priority
+ORD-1001,CUST-149,2026-03-22,Apparel,Completed,6,86.58,PayPal,North,False
+ORD-1002,CUST-101,2026-06-02,Electronics,Processing,3,198.05,Credit Card,East,False
+ORD-1003,CUST-173,2026-02-21,Sports,Cancelled,6,74.12,PayPal,,False
+ORD-1004,CUST-134,2026-04-07,Books,Completed,2,135.13,PayPal,East,False
+ORD-1005,CUST-135,2026-01-15,Apparel,Completed,5,116.39,Credit Card,South,False
+ORD-1006,CUST-104,2026-04-01,Sports,Completed,6,92.31,   ,West,True
+ORD-1007,CUST-136,2026-02-05,Apparel,Completed,1,149.08,Credit Card,South,True
+ORD-1008,CUST-157,2026-05-16,electronics,Completed,6,120.3,PayPal,West,False
+ORD-1009,CUST-184,2026-01-31,Home & Kitchen,Shipped,2,17.27,Credit Card,South,False
+ORD-1010,CUST-159,2026-05-26,Home & Kitchen,Shipped,3,257.46,Debit Card,North,False
+ORD-1011,CUST-188,2026-01-06,Apparel,Completed,3,51.87,Credit Card,,False
+ORD-1012,CUST-119,2026-06-26,Apparel,Processing,6,100.85,PayPal,West,False
+ORD-1013,CUST-132,2026-02-06,Apparel,Completed,6,126.62,Debit Card,West,False
+ORD-1014,CUST-149,2026-04-24,Books,Shipped,1,133.67,Credit Card,West,False
+ORD-1015,CUST-162,2026-06-29,Home & Kitchen,Completed,1,43.22,   ,South,True
+ORD-1016,CUST-152,2026-05-29,Home & Kitchen,Processing,5,157.4,Debit Card,West,False
+ORD-1017,CUST-197,2026-01-05,  Apparel ,Shipped,4,79.92,PayPal,East,False
+ORD-1018,CUST-125,2026-03-13,Electronics,Completed,6,269.39,PayPal,West,False
+ORD-1019,CUST-168,2026-05-11,Books,Processing,1,206.9,Debit Card,South,True
+ORD-1020,CUST-102,2026-06-02,Electronics,Completed,4,124.67,PayPal,,False
+ORD-1021,CUST-116,2026-06-07,Home & Kitchen,Completed,2,286.86,Credit Card,South,True
+ORD-1022,CUST-136,2026-01-27,Books,Shipped,2,229.25,Debit Card,South,True
+ORD-1023,CUST-138,2026-06-27,Home and Kitchen,Cancelled,4,270.47,Debit Card,West,True
+ORD-1024,CUST-122,2026-02-13,Electronics,Completed,3,172.27,Debit Card,South,True
+ORD-1025,CUST-138,2026-06-11,Apparel,Completed,4,112.27,Debit Card,South,True
+ORD-1026,CUST-151,2026-06-01,Books,Processing,2,103.06,PayPal,North,False
+ORD-1027,CUST-133,2026-03-08,Books,Completed,7,260.03,Debit Card,South,False
+ORD-1028,CUST-159,2026-06-15,Home & Kitchen,Shipped,7,240.13,Credit Card,North,False
+ORD-1029,CUST-198,2026-05-03,Books,Shipped,7,293.49,Debit Card,,False
+ORD-1030,CUST-175,2026-01-19,Apparel,Completed,4,118.83,Credit Card,South,False
+ORD-1031,CUST-140,2026-03-06,Electronics,Completed,1,270.16,Credit Card,East,False
+ORD-1032,CUST-126,2026-01-03,SPORTZ,Cancelled,1,86.09,Credit Card,East,False
+ORD-1033,CUST-117,2026-02-05,Apparel,Completed,1,57.28,Credit Card,East,False
+ORD-1034,CUST-167,2026-04-06,Home & Kitchen,Completed,4,30.18,   ,South,False
+ORD-1035,CUST-176,2026-06-24,Books,Shipped,1,182.11,PayPal,South,False
+ORD-1036,CUST-118,2026-06-06,Books,Completed,1,120.56,Credit Card,East,False
+ORD-1037,CUST-105,2026-05-27,Books,Completed,7,211.13,Debit Card,West,False
+ORD-1038,CUST-151,2026-01-16,Home & Kitchen,Processing,1,118.87,Debit Card,,True
+ORD-1039,CUST-176,2026-04-30,Sports,Completed,1,106.03,PayPal,South,True
+ORD-1040,CUST-172,2026-03-26,Electronics,Shipped,6,269.74,Debit Card,East,False
+ORD-1041,CUST-151,2026-06-15,Home & Kitchen,COMPLETE,5,12.09,Debit Card,West,False
+ORD-1042,CUST-193,2026-03-07,Home & Kitchen,Completed,4,74.88,Credit Card,East,False
+ORD-1043,CUST-192,2026-06-29,Home & Kitchen,Completed,4,136.33,Debit Card,East,True
+ORD-1044,CUST-147,2026-04-25,Books,Shipped,7,250.97,Credit Card,West,False
+ORD-1045,CUST-192,2026-03-29,Electronics,Completed,6,249.9,Credit Card,West,True

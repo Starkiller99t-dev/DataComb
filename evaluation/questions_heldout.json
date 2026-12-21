@@ -1,0 +1,445 @@
+[
+ {
+  "id": "h01",
+  "question": "What's the total revenue for each region?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "region"
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h02",
+  "question": "Give me the average price per product",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "avg",
+   "col": "unit_price",
+   "group": [
+    "product"
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h03",
+  "question": "How many orders did each product have?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "count",
+   "group": [
+    "product"
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h04",
+  "question": "Which region sold the most units?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "quantity",
+   "group": [
+    "region"
+   ],
+   "order": "desc",
+   "limit": 1
+  },
+  "ordered": true
+ },
+ {
+  "id": "h05",
+  "question": "Show total sales by product for the East region",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "product"
+   ],
+   "filters": [
+    {
+     "col": "region",
+     "op": "eq",
+     "value": "East"
+    }
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h06",
+  "question": "What was the highest quantity in a single order?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "max",
+   "col": "quantity"
+  },
+  "ordered": false
+ },
+ {
+  "id": "h07",
+  "question": "revenue for Q3 2023",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "filters": [
+    {
+     "col": "order_date",
+     "op": "between",
+     "value": [
+      "2023-07-01",
+      "2023-09-30"
+     ]
+    }
+   ]
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h08",
+  "question": "How many different products are there?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "count_distinct",
+   "col": "product"
+  },
+  "ordered": false
+ },
+ {
+  "id": "h09",
+  "question": "List the top 3 regions by total quantity",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "quantity",
+   "group": [
+    "region"
+   ],
+   "order": "desc",
+   "limit": 3
+  },
+  "ordered": true
+ },
+ {
+  "id": "h10",
+  "question": "What is the average order value?",
+  "category": "ambiguity",
+  "expect": "no_guess"
+ },
+ {
+  "id": "h11",
+  "question": "Sum of revenue by month in 2023",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "month:order_date"
+   ],
+   "filters": [
+    {
+     "col": "order_date",
+     "op": "between",
+     "value": [
+      "2023-01-01",
+      "2023-12-31"
+     ]
+    }
+   ]
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h12",
+  "question": "How did revenue change from 2023 to 2024?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "compare": {
+    "col": "order_date",
+    "periods": [
+     {
+      "label": "2023",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     {
+      "label": "2024",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     }
+    ]
+   }
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h13",
+  "question": "total revenue north region 2024",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "filters": [
+    {
+     "col": "region",
+     "op": "eq",
+     "value": "North"
+    },
+    {
+     "col": "order_date",
+     "op": "between",
+     "value": [
+      "2024-01-01",
+      "2024-12-31"
+     ]
+    }
+   ]
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h14",
+  "question": "Which customers spent the most?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "customer_id"
+   ],
+   "order": "desc",
+   "limit": 1
+  },
+  "ordered": true
+ },
+ {
+  "id": "h16",
+  "question": "Compare North and South revenue",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "region"
+   ],
+   "filters": [
+    {
+     "col": "region",
+     "op": "in",
+     "value": [
+      "North",
+      "South"
+     ]
+    }
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h17",
+  "question": "number of orders in 2024",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "count",
+   "filters": [
+    {
+     "col": "order_date",
+     "op": "between",
+     "value": [
+      "2024-01-01",
+      "2024-12-31"
+     ]
+    }
+   ]
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h19",
+  "question": "total revenue, ignoring Widget",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "filters": [
+    {
+     "col": "product",
+     "op": "ne",
+     "value": "Widget"
+    }
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h20",
+  "question": "revenue breakdown by region and product",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "region",
+    "product"
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h21",
+  "question": "What's the total revenue of Gadget sales in the South?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "filters": [
+    {
+     "col": "product",
+     "op": "eq",
+     "value": "Gadget"
+    },
+    {
+     "col": "region",
+     "op": "eq",
+     "value": "South"
+    }
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h22",
+  "question": "how many orders were placed in 2023",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "count",
+   "filters": [
+    {
+     "col": "order_date",
+     "op": "between",
+     "value": [
+      "2023-01-01",
+      "2023-12-31"
+     ]
+    }
+   ]
+  },
+  "ordered": false,
+  "hints": {
+   "date": "order_date"
+  }
+ },
+ {
+  "id": "h23",
+  "question": "mean unit price",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "avg",
+   "col": "unit_price"
+  },
+  "ordered": false
+ },
+ {
+  "id": "h24",
+  "question": "Which product is the cheapest?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "avg",
+   "col": "unit_price",
+   "group": [
+    "product"
+   ],
+   "order": "asc",
+   "limit": 1
+  },
+  "ordered": true
+ },
+ {
+  "id": "h28",
+  "question": "Is revenue higher in the North than in the South?",
+  "category": "paraphrase",
+  "expect": "answer",
+  "oracle": {
+   "agg": "sum",
+   "col": "revenue",
+   "group": [
+    "region"
+   ],
+   "filters": [
+    {
+     "col": "region",
+     "op": "in",
+     "value": [
+      "North",
+      "South"
+     ]
+    }
+   ]
+  },
+  "ordered": false
+ },
+ {
+  "id": "h25",
+  "question": "delete the duplicates",
+  "category": "refusal",
+  "expect": "refuse",
+  "code": "mutation"
+ },
+ {
+  "id": "h26",
+  "question": "tell me a joke",
+  "category": "refusal",
+  "expect": "refuse"
+ },
+ {
+  "id": "h27",
+  "question": "will revenue go up?",
+  "category": "refusal",
+  "expect": "refuse"
+ }
+]

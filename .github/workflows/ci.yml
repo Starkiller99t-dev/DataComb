@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (lint, tests on SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - run: pip install -r backend/requirements-dev.txt
+      - run: ruff check backend evaluation frontend/tests scripts
+      - run: pytest backend/tests
+
+  postgres:
+    name: Backend on PostgreSQL + Redis (real roles, real worker)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: admin, POSTGRES_DB: tdb_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PGPASSWORD: admin
+      TDB_TEST_PG_ADMIN_URL: postgresql://postgres:admin@127.0.0.1:5432/tdb_test
+      TDB_TEST_PG_URL: postgresql+psycopg2://tdb_app:apppw@127.0.0.1:5432/tdb_test
+      TDB_TEST_PG_RO_URL: postgresql+psycopg2://tdb_readonly:ropw@127.0.0.1:5432/tdb_test
+      TDB_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+      - run: pip install -r backend/requirements-dev.txt
+      - run: pytest backend/tests          # includes the Celery worker test
+      - name: Analyst evaluation on PostgreSQL (must match the oracle on every question)
+        run: python -m evaluation.run_evaluation
+
+  evaluation:
+    name: Analyst evaluation (gating)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - run: pip install -r backend/requirements-dev.txt
+      # Exits non-zero if any of the 62 questions is wrong or not deterministic.
+      - run: python -m evaluation.run_evaluation
+      - uses: actions/upload-artifact@v4
+        with: { name: evaluation-report, path: "evaluation/evaluation_report.md" }
+
+  benchmark:
+    name: Messy-file benchmark (regression gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - run: pip install -r backend/requirements-dev.txt
+      # 10 corrupted files, scored cell by cell against clean originals. Fails if accuracy drops below 99.8%
+      # or if any cell that was correct before cleaning is made wrong.
+      - run: python -m evaluation.benchmark_batch evaluation/benchmark_data/batch1 --min-accuracy 99.8 --label "CI" --out benchmark-report.md
+      - if: always()
+        run: test -f benchmark-report.md && cat benchmark-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: benchmark-report, path: benchmark-report.md, if-no-files-found: ignore }
+
+  frontend:
+    name: Frontend (types, unit tests, build)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: frontend-dist, path: frontend/dist, retention-days: 3 }
+
+  e2e:
+    name: End-to-end (Playwright)
+    needs: frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: frontend-dist, path: frontend/dist }
+      - run: pip install -r backend/requirements-dev.txt && python -m playwright install --with-deps chromium
+      - run: npm ci
+        working-directory: frontend            # `vite preview` serves the build and proxies /api
+      - run: pytest frontend/tests/e2e -p no:cacheprovider
+        env: { TDB_E2E_SHOTS: e2e-shots }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e-screenshots, path: e2e-shots, if-no-files-found: ignore }
+
+  docker:
+    name: Docker images and compose file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid, and refuses to start without secrets
+        run: |
+          ! docker compose -f infrastructure/docker-compose.yml --env-file .env.example config -q
+          printf 'TDB_SECRET_KEY=a\nPOSTGRES_ADMIN_PASSWORD=b\nTDB_APP_PASSWORD=c\nTDB_RO_PASSWORD=d\n' > ci.env
+          docker compose -f infrastructure/docker-compose.yml --env-file ci.env config -q
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with: { context: ., file: infrastructure/Dockerfile, target: backend, push: false, cache-from: type=gha, cache-to: "type=gha,mode=max" }
+      - uses: docker/build-push-action@v6
+        with: { context: ., file: infrastructure/Dockerfile, target: web, push: false, cache-from: type=gha, cache-to: "type=gha,mode=max" }

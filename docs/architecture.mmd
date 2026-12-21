@@ -1,0 +1,20 @@
+flowchart LR
+    SPA["<b>Browser</b><br/>React + TypeScript<br/>Plotly charts"]
+    NGX["<b>nginx</b><br/>static files, CSP<br/>/api proxy"]
+    API["<b>API (FastAPI)</b><br/>auth + rate limit<br/>upload validation<br/>cleaning ledger<br/>analyst: parse, validate, compile"]
+    REDIS[("<b>Redis</b><br/>job queue")]
+    WORKER["<b>Worker (Celery)</b><br/>profiling and detectors"]
+    PUB[("<b>PostgreSQL: public</b><br/>users, datasets, changes,<br/>change_events, raw tables")]
+    ANS[("<b>PostgreSQL: analysis</b><br/>cleaned tables")]
+
+    SPA --> NGX
+    NGX -- "/api" --> API
+    API -- "enqueue upload" --> REDIS
+    REDIS --> WORKER
+    WORKER -- "raw table +<br/>proposed changes" --> PUB
+    API -- "decisions, audit<br/>(role tdb_app)" --> PUB
+    API -- "rebuild cleaned table<br/>(role tdb_app)" --> ANS
+    API -- "analyst queries:<br/>SELECT only<br/>(role tdb_readonly)" --> ANS
+
+    classDef ro fill:#e3f1ea,stroke:#1E7A52,stroke-width:2px;
+    class ANS ro;

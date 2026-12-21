@@ -1,0 +1,20 @@
+{
+  "name": "TheDataBreakdown",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "mkdir -p data && (setsid nohup bash scripts/dev.sh > data/dev.log 2>&1 &)",
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "TheDataBreakdown app", "onAutoForward": "openBrowser" },
+    "8000": { "label": "API (docs at /api/docs)", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff", "bradlc.vscode-tailwindcss"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "results": [
+  {
+   "rows": 10500,
+   "file_mb": 0.6,
+   "ingest_s": 0.82,
+   "rows_per_s": 12768,
+   "changes_proposed": 9070,
+   "accept_all_s": 0.09,
+   "rebuild_clean_s": 0.13,
+   "peak_rss_mb": 131,
+   "queries": {
+    "total revenue": {
+     "median_ms": 1.8,
+     "p95_ms": 2.0
+    },
+    "total revenue by region": {
+     "median_ms": 3.3,
+     "p95_ms": 3.4
+    },
+    "top 5 customers by revenue": {
+     "median_ms": 4.2,
+     "p95_ms": 4.3
+    },
+    "median revenue by product": {
+     "median_ms": 11.6,
+     "p95_ms": 11.8
+    },
+    "revenue by month": {
+     "median_ms": 4.0,
+     "p95_ms": 4.0
+    },
+    "compare total revenue 2023 vs 2024": {
+     "median_ms": 4.0,
+     "p95_ms": 4.1
+    }
+   }
+  },
+  {
+   "rows": 52500,
+   "file_mb": 3.3,
+   "ingest_s": 4.3,
+   "rows_per_s": 12197,
+   "changes_proposed": 45275,
+   "accept_all_s": 0.48,
+   "rebuild_clean_s": 0.6,
+   "peak_rss_mb": 282,
+   "queries": {
+    "total revenue": {
+     "median_ms": 6.1,
+     "p95_ms": 6.3
+    },
+    "total revenue by region": {
+     "median_ms": 13.6,
+     "p95_ms": 13.7
+    },
+    "top 5 customers by revenue": {
+     "median_ms": 19.7,
+     "p95_ms": 20.0
+    },
+    "median revenue by product": {
+     "median_ms": 63.4,
+     "p95_ms": 64.3
+    },
+    "revenue by month": {
+     "median_ms": 19.1,
+     "p95_ms": 19.3
+    },
+    "compare total revenue 2023 vs 2024": {
+     "median_ms": 17.7,
+     "p95_ms": 17.9
+    }
+   }
+  },
+  {
+   "rows": 210000,
+   "file_mb": 13.5,
+   "ingest_s": 17.39,
+   "rows_per_s": 12078,
+   "changes_proposed": 181023,
+   "accept_all_s": 2.04,
+   "rebuild_clean_s": 2.66,
+   "peak_rss_mb": 841,
+   "queries": {
+    "total revenue": {
+     "median_ms": 22.6,
+     "p95_ms": 26.6
+    },
+    "total revenue by region": {
+     "median_ms": 61.9,
+     "p95_ms": 63.7
+    },
+    "top 5 customers by revenue": {
+     "median_ms": 95.2,
+     "p95_ms": 98.3
+    },
+    "median revenue by product": {
+     "median_ms": 270.6,
+     "p95_ms": 272.4
+    },
+    "revenue by month": {
+     "median_ms": 79.5,
+     "p95_ms": 82.0
+    },
+    "compare total revenue 2023 vs 2024": {
+     "median_ms": 70.0,
+     "p95_ms": 71.0
+    }
+   }
+  }
+ ]
+}

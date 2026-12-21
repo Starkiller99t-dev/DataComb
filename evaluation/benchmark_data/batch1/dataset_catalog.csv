@@ -1,0 +1,11 @@
+test_number,dataset_prefix,domain,rows_clean_a,rows_corrupt_b,column_count,size_category,difficulty,defect_types
+1,portfoliotest1,E-Commerce Orders,45,45,10,Small,Easy,"Missing values, blank strings, inconsistent categories/capitalization/whitespace"
+2,portfoliotest2,HR Employee Directory,240,244,11,Medium,Moderate,"Duplicate rows, duplicate business keys, inconsistent/invalid dates, extra whitespace"
+3,portfoliotest3,SaaS Subscription Billing,60,60,9,Small,Negative Control,None (identical control dataset)
+4,portfoliotest4,Supply Chain Inventory,1450,1450,10,Large,Moderate,"Negative quantities/prices, numeric sentinels, mixed data types"
+5,portfoliotest5,Retail Sales Transactions,380,380,11,Medium,Difficult,"Broken calculations, inconsistent totals, invalid percentages"
+6,portfoliotest6,Healthcare Clinic Appointments,85,85,10,Small,Moderate,"Invalid Boolean values, referential-integrity violations"
+7,portfoliotest7,Logistics Freight Shipments,2800,2800,12,Large,Difficult,"Inconsistent units/formatting, suspicious outliers, definitively invalid outliers"
+8,portfoliotest8,Corporate Expense Claims,520,520,10,Medium,Easy/Moderate,"Missing values, duplicate business keys, broken totals"
+9,portfoliotest9,Manufacturing Quality Control,35,35,11,Small,Difficult,"Suspicious & invalid outliers, negative durations, invalid Booleans, mixed types"
+10,portfoliotest10,Multi-Region B2B Invoices,1800,1810,13,Large,Stress Test (Heavy),"All defect types combined (missing, blanks, dupes, categories, dates, sentinels, mixed types, outliers, negatives, totals, booleans, FK, formatting)"

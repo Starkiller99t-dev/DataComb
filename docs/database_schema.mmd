@@ -1,0 +1,63 @@
+erDiagram
+    users ||--o{ datasets : owns
+    users ||--o{ saved_reports : owns
+    datasets ||--o{ changes : "has proposals"
+    datasets ||--o{ saved_reports : "reports on"
+    changes ||--o{ change_events : "audit trail"
+    datasets ||--|| raw_table : "written once, never updated"
+    datasets ||--|| clean_table : "derived: raw + accepted changes"
+
+    users {
+        int id PK
+        string email UK
+        string password_hash "scrypt"
+        datetime created_at
+    }
+    datasets {
+        string id PK "uuid hex"
+        int owner_id FK
+        string status "processing, ready, failed"
+        json columns
+        json quality "profile and quality report"
+        json schema_info "what the analyst may see"
+        bool clean_stale "rebuild clean table lazily"
+        int clean_version
+    }
+    changes {
+        int id PK
+        string dataset_id FK
+        string kind "duplicate_row, date_format, outlier ..."
+        string action "replace or drop_row"
+        int row_id "position in the uploaded file"
+        string column
+        string old_value
+        string new_value
+        float confidence
+        string reason
+        string status "pending, accepted, rejected"
+    }
+    change_events {
+        int id PK
+        int change_id FK
+        string from_status
+        string to_status
+        int actor_id
+        datetime at "append-only"
+    }
+    saved_reports {
+        int id PK
+        int owner_id FK
+        string dataset_id FK
+        string question
+        json plan "the validated query plan, not SQL"
+    }
+    raw_table {
+        string name "public.raw_ID"
+        int _row_id
+        string original_columns "all text, exactly as uploaded"
+    }
+    clean_table {
+        string name "analysis.clean_ID"
+        int _row_id
+        string typed_columns "dates, numbers, categories"
+    }

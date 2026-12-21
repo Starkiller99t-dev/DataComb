@@ -1,0 +1,29 @@
+# Secrets and local state. Only .env.example is committed.
+.env
+.env.*
+!.env.example
+/data/
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Test output
+e2e-shots/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/

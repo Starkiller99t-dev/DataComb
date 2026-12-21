@@ -1,0 +1,75 @@
+# From the repo root:   cp .env.example .env   (fill in the secrets)   then   docker compose -f infrastructure/docker-compose.yml --env-file .env up --build
+# The app is served at http://localhost:8080
+
+name: thedatabreakdown
+
+x-backend-env: &backend-env
+  TDB_ENV: production
+  TDB_SECRET_KEY: ${TDB_SECRET_KEY:?set TDB_SECRET_KEY in .env}
+  TDB_DATABASE_URL: postgresql+psycopg2://tdb_app:${TDB_APP_PASSWORD:?set TDB_APP_PASSWORD in .env}@db:5432/tdb
+  TDB_READONLY_DATABASE_URL: postgresql+psycopg2://tdb_readonly:${TDB_RO_PASSWORD:?set TDB_RO_PASSWORD in .env}@db:5432/tdb
+  TDB_JOBS_MODE: celery
+  TDB_CELERY_BROKER_URL: redis://redis:6379/0
+  TDB_CORS_ORIGINS: ${TDB_CORS_ORIGINS:-http://localhost:8080}
+  TDB_ALLOW_REGISTRATION: ${TDB_ALLOW_REGISTRATION:-true}
+  TDB_DATA_DIR: /data
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tdb_admin            # creates roles at first start; the API never connects as this user
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD in .env}
+      POSTGRES_DB: tdb
+      TDB_APP_PASSWORD: ${TDB_APP_PASSWORD:?set TDB_APP_PASSWORD in .env}
+      TDB_RO_PASSWORD: ${TDB_RO_PASSWORD:?set TDB_RO_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init_readonly.sql:/sql/init_readonly.sql:ro
+      - ./db-init.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tdb_admin -d tdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]   # broker only; a lost queue means re-uploading
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: { context: .., dockerfile: infrastructure/Dockerfile, target: backend }
+    environment: *backend-env
+    volumes: [uploads:/data]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    build: { context: .., dockerfile: infrastructure/Dockerfile, target: backend }
+    command: ["celery", "-A", "backend.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *backend-env
+    volumes: [uploads:/data]            # same volume as the API: the API stores the upload, the worker reads it
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck: { disable: true }      # the image's HTTP healthcheck does not apply to the worker
+    restart: unless-stopped
+
+  web:
+    build: { context: .., dockerfile: infrastructure/Dockerfile, target: web }
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

@@ -1,0 +1,83 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ledger paper, ink, and the three states a change can be in */
+  --color-paper: #f3f5f2;
+  --color-surface: #ffffff;
+  --color-ink: #16202b;
+  --color-muted: #55616d;
+  --color-rule: #d9dfda;
+  --color-rule-strong: #b9c3bc;
+  --color-accepted: #1e7a52;
+  --color-accepted-tint: #dcefe5;
+  --color-rejected: #b5382f;
+  --color-rejected-tint: #f6dcd9;
+  --color-pending: #f4d35e;
+  --color-pending-tint: #fbf0bf;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+:root { color-scheme: light; }
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1;
+}
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.15; }
+
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-pending); border-radius: 2px; }
+
+::selection { background: var(--color-pending); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* shared small building blocks (plain CSS so selectors never fight utilities) */
+.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: var(--radius-sm);
+  font-weight: 600; font-size: .875rem; border: 1px solid var(--color-ink); background: var(--color-ink); color: #fff; cursor: pointer; }
+.btn:hover:not(:disabled) { background: #263544; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule-strong); }
+.btn-quiet:hover:not(:disabled) { background: #e8ece8; }
+.btn-accept { background: var(--color-accepted); border-color: var(--color-accepted); }
+.btn-accept:hover:not(:disabled) { background: #176341; }
+.btn-reject { background: transparent; color: var(--color-rejected); border-color: var(--color-rejected); }
+.btn-reject:hover:not(:disabled) { background: var(--color-rejected-tint); }
+.btn-sm { padding: .2rem .55rem; font-size: .8125rem; }
+
+.field { width: 100%; padding: .5rem .65rem; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm);
+  background: var(--color-surface); font: inherit; color: inherit; }
+.field:focus { border-color: var(--color-ink); }
+
+.rule-t { border-top: 1px solid var(--color-rule); }
+.rule-b { border-bottom: 1px solid var(--color-rule); }
+
+table.grid { border-collapse: collapse; width: 100%; font-size: .875rem; }
+table.grid th { text-align: left; font-weight: 600; color: var(--color-muted); padding: .45rem .7rem; border-bottom: 1px solid var(--color-rule-strong);
+  position: sticky; top: 0; background: var(--color-paper); white-space: nowrap; }
+table.grid td { padding: .4rem .7rem; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+table.grid tr:hover td { background: #eaeeea; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.cell { font-family: var(--font-mono); font-size: .8125rem; white-space: pre-wrap; word-break: break-word; }
+.del { background: var(--color-rejected-tint); color: #7b221c; text-decoration: line-through; text-decoration-thickness: 1px; padding: 0 .25rem; border-radius: 2px; }
+.ins { background: var(--color-accepted-tint); color: #0f4d31; padding: 0 .25rem; border-radius: 2px; }
+.flag { background: var(--color-pending-tint); box-shadow: inset 0 -2px 0 var(--color-pending); padding: 0 .25rem; }
+.tag { display: inline-block; padding: 0 .4rem; border-radius: 2px; font-size: .75rem; font-weight: 600; }
+.tag-pending { background: var(--color-pending-tint); box-shadow: inset 0 -2px 0 var(--color-pending); }
+.tag-accepted { background: var(--color-accepted-tint); color: #0f4d31; }
+.tag-rejected { background: var(--color-rejected-tint); color: #7b221c; }

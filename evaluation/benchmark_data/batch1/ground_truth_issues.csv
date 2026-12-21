@@ -1,0 +1,475 @@
+test_number,record_id,column,issue_type,expected_value,observed_value,severity,notes
+1,ORD-1003,shipping_region,missing_value,West,NaN,medium,
+1,ORD-1011,shipping_region,missing_value,North,NaN,medium,
+1,ORD-1020,shipping_region,missing_value,North,NaN,medium,
+1,ORD-1029,shipping_region,missing_value,East,NaN,medium,
+1,ORD-1038,shipping_region,missing_value,North,NaN,medium,
+1,ORD-1006,payment_method,blank_string,Credit Card,   ,medium,
+1,ORD-1015,payment_method,blank_string,Credit Card,   ,medium,
+1,ORD-1034,payment_method,blank_string,Credit Card,   ,medium,
+1,ORD-1008,product_category,inconsistent_capitalization,Books,electronics,low,
+1,ORD-1017,product_category,extra_whitespace,Apparel,  Apparel ,low,
+1,ORD-1023,product_category,inconsistent_category_spelling,Books,Home and Kitchen,low,
+1,ORD-1032,product_category,inconsistent_category_spelling,Electronics,SPORTZ,low,
+1,ORD-1041,order_status,inconsistent_capitalization,Completed,COMPLETE,low,
+2,EMP-2013,hire_date,inconsistent_date_format,2020-10-01,10/01/2020,medium,
+2,EMP-2046,hire_date,inconsistent_date_format,2025-10-08,10/08/2025,medium,
+2,EMP-2090,hire_date,inconsistent_date_format,2019-05-25,05/25/2019,medium,
+2,EMP-2131,hire_date,inconsistent_date_format,2018-10-13,10/13/2018,medium,
+2,EMP-2176,hire_date,inconsistent_date_format,2025-09-28,09/28/2025,medium,
+2,EMP-2026,hire_date,invalid_date,2023-04-24,2024-02-30,high,
+2,EMP-2068,hire_date,invalid_date,2025-06-05,2025-13-01,high,
+2,EMP-2156,hire_date,invalid_date,2020-03-20,9999-99-99,high,
+2,EMP-2211,hire_date,invalid_date,2025-01-17,TBD,high,
+2,EMP-2031,badge_number,duplicate_business_key,BDG-5030,BDG-5015,high,Conflicts with EMP-2016
+2,EMP-2096,badge_number,duplicate_business_key,BDG-5095,BDG-5040,high,Conflicts with EMP-2041
+2,EMP-2181,badge_number,duplicate_business_key,BDG-5180,BDG-5110,high,Conflicts with EMP-2111
+2,EMP-2009,department,extra_whitespace,Engineering,  Engineering  ,low,
+2,EMP-2053,department,extra_whitespace,Finance,  Finance  ,low,
+2,EMP-2145,department,extra_whitespace,HR,  HR  ,low,
+2,EMP-2006,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+2,EMP-2061,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+2,EMP-2121,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+2,EMP-2201,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+4,INV-11064,on_hand_qty,negative_impossible_quantity,3669,-3669,high,
+4,INV-11233,on_hand_qty,negative_impossible_quantity,3162,-3162,high,
+4,INV-11231,on_hand_qty,negative_impossible_quantity,1120,-1120,high,
+4,INV-10176,on_hand_qty,negative_impossible_quantity,3814,-3814,high,
+4,INV-10905,on_hand_qty,negative_impossible_quantity,227,-227,high,
+4,INV-10409,on_hand_qty,negative_impossible_quantity,1561,-1561,high,
+4,INV-10291,on_hand_qty,negative_impossible_quantity,3713,-3713,high,
+4,INV-11022,on_hand_qty,negative_impossible_quantity,2882,-2882,high,
+4,INV-10492,on_hand_qty,negative_impossible_quantity,3892,-3892,high,
+4,INV-10086,on_hand_qty,negative_impossible_quantity,43,-43,high,
+4,INV-10802,on_hand_qty,negative_impossible_quantity,4718,-4718,high,
+4,INV-10743,on_hand_qty,negative_impossible_quantity,4732,-4732,high,
+4,INV-11240,on_hand_qty,negative_impossible_quantity,4474,-4474,high,
+4,INV-10717,on_hand_qty,negative_impossible_quantity,322,-322,high,
+4,INV-10625,on_hand_qty,negative_impossible_quantity,3053,-3053,high,
+4,INV-11343,unit_cost_usd,negative_impossible_price,254.46,-254.46,high,
+4,INV-10013,unit_cost_usd,negative_impossible_price,79.11,-79.11,high,
+4,INV-10888,unit_cost_usd,negative_impossible_price,235.47,-235.47,high,
+4,INV-10468,unit_cost_usd,negative_impossible_price,444.94,-444.94,high,
+4,INV-11289,unit_cost_usd,negative_impossible_price,28.02,-28.02,high,
+4,INV-11412,unit_cost_usd,negative_impossible_price,380.94,-380.94,high,
+4,INV-10876,unit_cost_usd,negative_impossible_price,335.77,-335.77,high,
+4,INV-10077,unit_cost_usd,negative_impossible_price,48.57,-48.57,high,
+4,INV-10101,unit_cost_usd,negative_impossible_price,214.87,-214.87,high,
+4,INV-11402,unit_cost_usd,negative_impossible_price,201.66,-201.66,high,
+4,INV-11367,lead_time_days,numeric_sentinel,9,-999,medium,
+4,INV-11246,lead_time_days,numeric_sentinel,31,9999,medium,
+4,INV-10951,lead_time_days,numeric_sentinel,13,-999,medium,
+4,INV-11292,lead_time_days,numeric_sentinel,21,-999,medium,
+4,INV-10351,lead_time_days,numeric_sentinel,37,-999,medium,
+4,INV-10826,lead_time_days,numeric_sentinel,21,-1,medium,
+4,INV-11207,lead_time_days,numeric_sentinel,43,-999,medium,
+4,INV-10894,lead_time_days,numeric_sentinel,12,-1,medium,
+4,INV-11149,lead_time_days,numeric_sentinel,14,-999,medium,
+4,INV-11383,lead_time_days,numeric_sentinel,17,9999,medium,
+4,INV-10221,lead_time_days,numeric_sentinel,7,-999,medium,
+4,INV-10244,lead_time_days,numeric_sentinel,19,-999,medium,
+4,INV-10003,on_hand_qty,mixed_data_type,3297,N/A,high,
+4,INV-11101,on_hand_qty,mixed_data_type,4453,N/A,high,
+4,INV-10280,on_hand_qty,mixed_data_type,2499,twelve,high,
+4,INV-11210,on_hand_qty,mixed_data_type,465,N/A,high,
+4,INV-11304,on_hand_qty,mixed_data_type,1718,twelve,high,
+4,INV-10125,on_hand_qty,mixed_data_type,606,TBD,high,
+4,INV-11071,on_hand_qty,mixed_data_type,4622,NULL,high,
+4,INV-11217,on_hand_qty,mixed_data_type,610,N/A,high,
+4,INV-10618,on_hand_qty,mixed_data_type,4803,twelve,high,
+4,INV-11194,on_hand_qty,mixed_data_type,3507,twelve,high,
+4,INV-10298,on_hand_qty,mixed_data_type,636,twelve,high,
+4,INV-10414,on_hand_qty,mixed_data_type,2938,TBD,high,
+5,TXN-50054,subtotal,broken_calculation,168.44,180.94,high,
+5,TXN-50257,subtotal,broken_calculation,995.98,1040.98,high,
+5,TXN-50008,subtotal,broken_calculation,284.04,384.04,high,
+5,TXN-50345,subtotal,broken_calculation,462.2,474.7,high,
+5,TXN-50073,subtotal,broken_calculation,59.98,51.73,high,
+5,TXN-50318,subtotal,broken_calculation,444.41,544.41,high,
+5,TXN-50015,subtotal,broken_calculation,247.76,347.76,high,
+5,TXN-50048,subtotal,broken_calculation,485.82,585.82,high,
+5,TXN-50171,subtotal,broken_calculation,1519.79,1511.54,high,
+5,TXN-50128,subtotal,broken_calculation,50.1,150.1,high,
+5,TXN-50238,subtotal,broken_calculation,612.18,712.18,high,
+5,TXN-50129,subtotal,broken_calculation,619.57,611.32,high,
+5,TXN-50010,subtotal,broken_calculation,1179.84,1224.84,high,
+5,TXN-50328,subtotal,broken_calculation,753.0,765.5,high,
+5,TXN-50296,subtotal,broken_calculation,96.87,88.62,high,
+5,TXN-50134,subtotal,broken_calculation,447.37,439.12,high,
+5,TXN-50308,subtotal,broken_calculation,536.46,636.46,high,
+5,TXN-50329,subtotal,broken_calculation,572.62,564.37,high,
+5,TXN-50047,total_amount,inconsistent_total,135.06,119.66,high,
+5,TXN-50212,total_amount,inconsistent_total,151.69,173.79,high,
+5,TXN-50227,total_amount,inconsistent_total,2172.14,2177.14,high,
+5,TXN-50012,total_amount,inconsistent_total,671.66,676.66,high,
+5,TXN-50020,total_amount,inconsistent_total,497.26,519.36,high,
+5,TXN-50195,total_amount,inconsistent_total,332.68,337.68,high,
+5,TXN-50169,total_amount,inconsistent_total,111.11,116.11,high,
+5,TXN-50216,total_amount,inconsistent_total,81.49,86.49,high,
+5,TXN-50204,total_amount,inconsistent_total,955.35,977.45,high,
+5,TXN-50256,total_amount,inconsistent_total,360.78,382.88,high,
+5,TXN-50187,total_amount,inconsistent_total,1241.86,1263.96,high,
+5,TXN-50291,total_amount,inconsistent_total,232.17,237.17,high,
+5,TXN-50160,total_amount,inconsistent_total,548.61,570.71,high,
+5,TXN-50148,total_amount,inconsistent_total,2721.63,2706.23,high,
+5,TXN-50141,total_amount,inconsistent_total,161.64,146.24,high,
+5,TXN-50080,total_amount,inconsistent_total,1004.99,989.59,high,
+5,TXN-50052,total_amount,inconsistent_total,974.26,979.26,high,
+5,TXN-50283,total_amount,inconsistent_total,262.36,246.96,high,
+5,TXN-50008,discount_pct,invalid_percentage,0,150.0,high,
+5,TXN-50275,discount_pct,invalid_percentage,15,-10.0,high,
+5,TXN-50196,discount_pct,invalid_percentage,5,-5.0,high,
+5,TXN-50224,discount_pct,invalid_percentage,5,150.0,high,
+5,TXN-50265,discount_pct,invalid_percentage,20,-5.0,high,
+5,TXN-50089,discount_pct,invalid_percentage,0,-5.0,high,
+5,TXN-50086,discount_pct,invalid_percentage,0,-5.0,high,
+5,TXN-50313,discount_pct,invalid_percentage,5,110.0,high,
+5,TXN-50138,discount_pct,invalid_percentage,0,150.0,high,
+5,TXN-50024,discount_pct,invalid_percentage,20,-5.0,high,
+6,APT-6004,insurance_verified,invalid_boolean,True,2,medium,
+6,APT-6019,insurance_verified,invalid_boolean,True,Maybe,medium,
+6,APT-6035,insurance_verified,invalid_boolean,True,Pending,medium,
+6,APT-6052,insurance_verified,invalid_boolean,True,2,medium,
+6,APT-6069,insurance_verified,invalid_boolean,True,2,medium,
+6,APT-6012,no_show_flag,invalid_boolean,False,N/A,medium,
+6,APT-6030,no_show_flag,invalid_boolean,False,X,medium,
+6,APT-6061,no_show_flag,invalid_boolean,False,1.5,medium,
+6,APT-6008,physician_id,referential_integrity_violation,DOC-008,DOC-000,high,Physician ID not in valid master list DOC-001..DOC-015
+6,APT-6023,physician_id,referential_integrity_violation,DOC-005,DOC-888,high,Physician ID not in valid master list DOC-001..DOC-015
+6,APT-6045,physician_id,referential_integrity_violation,DOC-014,DOC-888,high,Physician ID not in valid master list DOC-001..DOC-015
+6,APT-6078,physician_id,referential_integrity_violation,DOC-001,DOC-999,high,Physician ID not in valid master list DOC-001..DOC-015
+6,APT-6016,clinic_code,referential_integrity_violation,CLN-SOUTH,CLN-UNKNOWN,high,Clinic code not in valid master list
+6,APT-6056,clinic_code,referential_integrity_violation,CLN-NORTH,CLN-UNKNOWN,high,Clinic code not in valid master list
+7,SHP-70265,weight_kg,inconsistent_units_formatting,128.88,128.88 kg,medium,
+7,SHP-71288,weight_kg,inconsistent_units_formatting,36.65,80.8 lbs,medium,
+7,SHP-71571,weight_kg,inconsistent_units_formatting,178.08,392.6 lbs,medium,
+7,SHP-71710,weight_kg,inconsistent_units_formatting,160.18,353.14 lbs,medium,
+7,SHP-70679,weight_kg,inconsistent_units_formatting,36.21,79.83 lbs,medium,
+7,SHP-71784,weight_kg,inconsistent_units_formatting,144.27,318.06 lbs,medium,
+7,SHP-71679,weight_kg,inconsistent_units_formatting,130.38,130.38 kg,medium,
+7,SHP-72308,weight_kg,inconsistent_units_formatting,92.81,92.81 kg,medium,
+7,SHP-71830,weight_kg,inconsistent_units_formatting,248.72,248.72 kg,medium,
+7,SHP-70167,weight_kg,inconsistent_units_formatting,78.14,172.27 lbs,medium,
+7,SHP-70725,weight_kg,inconsistent_units_formatting,28.44,28.44 kg,medium,
+7,SHP-70188,weight_kg,inconsistent_units_formatting,205.95,205.95 kg,medium,
+7,SHP-70850,weight_kg,inconsistent_units_formatting,17.64,38.89 lbs,medium,
+7,SHP-71781,weight_kg,inconsistent_units_formatting,215.92,476.02 lbs,medium,
+7,SHP-70571,weight_kg,inconsistent_units_formatting,81.97,180.71 lbs,medium,
+7,SHP-70029,weight_kg,inconsistent_units_formatting,188.04,188.04 kg,medium,
+7,SHP-71250,weight_kg,inconsistent_units_formatting,170.19,170.19 kg,medium,
+7,SHP-71192,weight_kg,inconsistent_units_formatting,239.85,239.85 kg,medium,
+7,SHP-71049,weight_kg,inconsistent_units_formatting,186.57,186.57 kg,medium,
+7,SHP-71836,weight_kg,inconsistent_units_formatting,199.52,439.87 lbs,medium,
+7,SHP-70140,weight_kg,inconsistent_units_formatting,220.39,485.88 lbs,medium,
+7,SHP-71311,weight_kg,inconsistent_units_formatting,145.32,145.32 kg,medium,
+7,SHP-71496,weight_kg,inconsistent_units_formatting,241.31,532.0 lbs,medium,
+7,SHP-72106,weight_kg,inconsistent_units_formatting,108.34,108.34 kg,medium,
+7,SHP-71818,weight_kg,inconsistent_units_formatting,96.57,96.57 kg,medium,
+7,SHP-72100,freight_cost_usd,inconsistent_units_formatting,243.77,$243.77,low,
+7,SHP-72090,freight_cost_usd,inconsistent_units_formatting,145.46,$145.46,low,
+7,SHP-72351,freight_cost_usd,inconsistent_units_formatting,1450.64,"$1,450.64",low,
+7,SHP-72673,freight_cost_usd,inconsistent_units_formatting,568.53,$568.53,low,
+7,SHP-70882,freight_cost_usd,inconsistent_units_formatting,1438.96,"$1,438.96",low,
+7,SHP-72775,freight_cost_usd,inconsistent_units_formatting,1446.81,"$1,446.81",low,
+7,SHP-72449,freight_cost_usd,inconsistent_units_formatting,150.48,$150.48,low,
+7,SHP-70921,freight_cost_usd,inconsistent_units_formatting,1094.63,"$1,094.63",low,
+7,SHP-70441,freight_cost_usd,inconsistent_units_formatting,1122.93,"$1,122.93",low,
+7,SHP-72723,freight_cost_usd,inconsistent_units_formatting,1195.91,"$1,195.91",low,
+7,SHP-70184,freight_cost_usd,inconsistent_units_formatting,206.48,$206.48,low,
+7,SHP-70533,freight_cost_usd,inconsistent_units_formatting,417.46,$417.46,low,
+7,SHP-71144,freight_cost_usd,inconsistent_units_formatting,1755.89,"$1,755.89",low,
+7,SHP-71149,freight_cost_usd,inconsistent_units_formatting,1203.15,"$1,203.15",low,
+7,SHP-72527,freight_cost_usd,inconsistent_units_formatting,175.47,$175.47,low,
+7,SHP-70616,freight_cost_usd,inconsistent_units_formatting,569.0,$569.00,low,
+7,SHP-70033,freight_cost_usd,inconsistent_units_formatting,1731.54,"$1,731.54",low,
+7,SHP-71484,freight_cost_usd,inconsistent_units_formatting,726.96,$726.96,low,
+7,SHP-72479,freight_cost_usd,inconsistent_units_formatting,1123.02,"$1,123.02",low,
+7,SHP-72196,freight_cost_usd,inconsistent_units_formatting,289.6,$289.60,low,
+7,SHP-71855,freight_cost_usd,inconsistent_units_formatting,1499.82,"$1,499.82",low,
+7,SHP-70245,freight_cost_usd,inconsistent_units_formatting,1553.15,"$1,553.15",low,
+7,SHP-70085,freight_cost_usd,inconsistent_units_formatting,1447.32,"$1,447.32",low,
+7,SHP-72643,freight_cost_usd,inconsistent_units_formatting,684.58,$684.58,low,
+7,SHP-71435,freight_cost_usd,inconsistent_units_formatting,797.53,$797.53,low,
+7,SHP-70594,transit_hours,outlier_suspicious,42.3,1150.0,warning,Suspiciously long transit time (30-50 days)
+7,SHP-70396,transit_hours,outlier_suspicious,118.4,800.6,warning,Suspiciously long transit time (30-50 days)
+7,SHP-72241,transit_hours,outlier_suspicious,4.3,1150.2,warning,Suspiciously long transit time (30-50 days)
+7,SHP-71559,transit_hours,outlier_suspicious,45.2,750.9,warning,Suspiciously long transit time (30-50 days)
+7,SHP-72023,transit_hours,outlier_suspicious,79.8,962.6,warning,Suspiciously long transit time (30-50 days)
+7,SHP-72343,transit_hours,outlier_suspicious,30.5,837.6,warning,Suspiciously long transit time (30-50 days)
+7,SHP-71222,transit_hours,outlier_suspicious,15.6,1087.1,warning,Suspiciously long transit time (30-50 days)
+7,SHP-71003,transit_hours,outlier_suspicious,53.8,1084.0,warning,Suspiciously long transit time (30-50 days)
+7,SHP-72297,transit_hours,outlier_suspicious,103.6,782.3,warning,Suspiciously long transit time (30-50 days)
+7,SHP-71413,transit_hours,outlier_suspicious,110.3,805.8,warning,Suspiciously long transit time (30-50 days)
+7,SHP-70130,distance_km,outlier_definitively_invalid,659.9,219557.2,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-72106,distance_km,outlier_definitively_invalid,1128.3,190229.7,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-70906,distance_km,outlier_definitively_invalid,1110.8,165437.8,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-71471,distance_km,outlier_definitively_invalid,1037.5,199442.5,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-70518,distance_km,outlier_definitively_invalid,182.1,161310.1,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-70117,distance_km,outlier_definitively_invalid,2636.2,240959.4,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-70897,distance_km,outlier_definitively_invalid,4026.5,240043.0,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-71540,distance_km,outlier_definitively_invalid,1550.0,145184.8,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-71168,distance_km,outlier_definitively_invalid,2502.7,180383.7,critical,"Exceeds Earth circumference (~40,075 km)"
+7,SHP-71108,distance_km,outlier_definitively_invalid,616.5,200902.3,critical,"Exceeds Earth circumference (~40,075 km)"
+8,CLM-80184,expense_category,missing_value,Meals,NaN,medium,
+8,CLM-80366,expense_category,missing_value,Supplies,NaN,medium,
+8,CLM-80372,expense_category,missing_value,Software,NaN,medium,
+8,CLM-80431,expense_category,missing_value,Meals,NaN,medium,
+8,CLM-80263,expense_category,missing_value,Software,NaN,medium,
+8,CLM-80034,expense_category,missing_value,Software,NaN,medium,
+8,CLM-80099,expense_category,missing_value,Lodging,NaN,medium,
+8,CLM-80155,expense_category,missing_value,Supplies,NaN,medium,
+8,CLM-80031,expense_category,missing_value,Lodging,NaN,medium,
+8,CLM-80271,expense_category,missing_value,Meals,NaN,medium,
+8,CLM-80092,expense_category,missing_value,Meals,NaN,medium,
+8,CLM-80106,expense_category,missing_value,Meals,NaN,medium,
+8,CLM-80168,expense_category,missing_value,Lodging,NaN,medium,
+8,CLM-80493,expense_category,missing_value,Lodging,NaN,medium,
+8,CLM-80136,expense_category,missing_value,Software,NaN,medium,
+8,CLM-80041,receipt_number,duplicate_business_key,RCP-100040,RCP-100010,high,Conflicts with CLM-80011
+8,CLM-80151,receipt_number,duplicate_business_key,RCP-100150,RCP-100075,high,Conflicts with CLM-80076
+8,CLM-80321,receipt_number,duplicate_business_key,RCP-100320,RCP-100210,high,Conflicts with CLM-80211
+8,CLM-80481,receipt_number,duplicate_business_key,RCP-100480,RCP-100390,high,Conflicts with CLM-80391
+8,CLM-80081,total_amount,broken_calculation,435.08,485.08,high,
+8,CLM-80247,total_amount,broken_calculation,499.8,549.8,high,
+8,CLM-80130,total_amount,broken_calculation,830.27,880.27,high,
+8,CLM-80188,total_amount,broken_calculation,773.55,823.55,high,
+8,CLM-80006,total_amount,broken_calculation,1278.55,1328.55,high,
+8,CLM-80519,total_amount,broken_calculation,789.38,839.38,high,
+8,CLM-80227,total_amount,broken_calculation,858.32,908.32,high,
+8,CLM-80426,total_amount,broken_calculation,1206.4,1256.4,high,
+8,CLM-80209,total_amount,broken_calculation,557.23,607.23,high,
+8,CLM-80361,total_amount,broken_calculation,36.66,86.66,high,
+9,MFG-9005,temperature_c,outlier_suspicious,181.7,310.0,warning,Well above normal 180-220 C operating range
+9,MFG-9013,defect_rate_pct,outlier_definitively_invalid,0.01,145.0,critical,Percentage cannot exceed 100%
+9,MFG-9020,cycle_time_sec,negative_impossible_duration,63.6,-18.5,high,
+9,MFG-9026,passed_qc,invalid_boolean,True,PASS?,medium,
+9,MFG-9031,sample_size,mixed_data_type,128,one hundred,high,
+10,INVX-101462,region,missing_value,APAC,nan,medium,
+10,INVX-100916,region,missing_value,EMEA,nan,medium,
+10,INVX-100886,region,blank_string,NA,  ,medium,
+10,INVX-100988,region,blank_string,LATAM,  ,medium,
+10,INVX-101227,region,blank_string,LATAM,  ,medium,
+10,INVX-101434,region,missing_value,APAC,nan,medium,
+10,INVX-100753,region,missing_value,EMEA,nan,medium,
+10,INVX-100131,region,missing_value,LATAM,nan,medium,
+10,INVX-100358,region,blank_string,LATAM,  ,medium,
+10,INVX-101396,region,missing_value,LATAM,nan,medium,
+10,INVX-100121,region,missing_value,LATAM,nan,medium,
+10,INVX-100929,region,missing_value,NA,nan,medium,
+10,INVX-101143,region,missing_value,EMEA,nan,medium,
+10,INVX-100242,region,missing_value,EMEA,nan,medium,
+10,INVX-100694,region,missing_value,NA,nan,medium,
+10,INVX-100693,region,missing_value,APAC,nan,medium,
+10,INVX-101793,region,blank_string,LATAM,  ,medium,
+10,INVX-100503,region,missing_value,LATAM,nan,medium,
+10,INVX-100340,region,blank_string,NA,  ,medium,
+10,INVX-101008,region,missing_value,EMEA,nan,medium,
+10,INVX-101141,region,missing_value,LATAM,nan,medium,
+10,INVX-100685,region,blank_string,APAC,  ,medium,
+10,INVX-101290,region,missing_value,EMEA,nan,medium,
+10,INVX-100890,region,missing_value,APAC,nan,medium,
+10,INVX-101433,region,missing_value,NA,nan,medium,
+10,INVX-101691,region,blank_string,NA,  ,medium,
+10,INVX-101669,region,missing_value,NA,nan,medium,
+10,INVX-100989,region,blank_string,LATAM,  ,medium,
+10,INVX-101221,region,blank_string,APAC,  ,medium,
+10,INVX-100162,region,blank_string,NA,  ,medium,
+10,INVX-101370,invoice_id,duplicate_business_key,INVX-101370,INVX-101561,critical,Conflicts with INVX-101561
+10,INVX-101071,invoice_id,duplicate_business_key,INVX-101071,INVX-100778,critical,Conflicts with INVX-100778
+10,INVX-100222,invoice_id,duplicate_business_key,INVX-100222,INVX-101363,critical,Conflicts with INVX-101363
+10,INVX-101214,invoice_id,duplicate_business_key,INVX-101214,INVX-100872,critical,Conflicts with INVX-100872
+10,INVX-100282,invoice_id,duplicate_business_key,INVX-100282,INVX-100211,critical,Conflicts with INVX-100211
+10,INVX-100632,invoice_id,duplicate_business_key,INVX-100632,INVX-100589,critical,Conflicts with INVX-100589
+10,INVX-100594,invoice_id,duplicate_business_key,INVX-100594,INVX-101106,critical,Conflicts with INVX-101106
+10,INVX-100590,invoice_id,duplicate_business_key,INVX-100590,INVX-101066,critical,Conflicts with INVX-101066
+10,INVX-100353,invoice_id,duplicate_business_key,INVX-100353,INVX-101011,critical,Conflicts with INVX-101011
+10,INVX-100294,invoice_id,duplicate_business_key,INVX-100294,INVX-100168,critical,Conflicts with INVX-100168
+10,INVX-100722,invoice_id,duplicate_business_key,INVX-100722,INVX-100033,critical,Conflicts with INVX-100033
+10,INVX-101397,invoice_id,duplicate_business_key,INVX-101397,INVX-101194,critical,Conflicts with INVX-101194
+10,INVX-101308,invoice_id,duplicate_business_key,INVX-101308,INVX-100343,critical,Conflicts with INVX-100343
+10,INVX-100699,invoice_id,duplicate_business_key,INVX-100699,INVX-101277,critical,Conflicts with INVX-101277
+10,INVX-100819,invoice_id,duplicate_business_key,INVX-100819,INVX-101352,critical,Conflicts with INVX-101352
+10,INVX-101668,line_category,inconsistent_category,Licensing,LICENSING,low,
+10,INVX-100363,line_category,inconsistent_category,Consulting,CONSULTING,low,
+10,INVX-100630,line_category,inconsistent_category,Hardware,hardware,low,
+10,INVX-101131,line_category,inconsistent_category,Consulting,consulting,low,
+10,INVX-101723,line_category,inconsistent_category,Support,SUPPORT,low,
+10,INVX-100975,line_category,inconsistent_category,Hardware,Support_Services,low,
+10,INVX-100962,line_category,inconsistent_category,Hardware,  Hardware ,low,
+10,INVX-101049,line_category,inconsistent_category,Consulting,CONSULTING,low,
+10,INVX-100347,line_category,inconsistent_category,Hardware,  Hardware ,low,
+10,INVX-100651,line_category,inconsistent_category,Consulting,Support_Services,low,
+10,INVX-101604,line_category,inconsistent_category,Support,  Support ,low,
+10,INVX-101100,line_category,inconsistent_category,Support,SUPPORT,low,
+10,INVX-101513,line_category,inconsistent_category,Support,  Support ,low,
+10,INVX-100143,line_category,inconsistent_category,Licensing,  Licensing ,low,
+10,INVX-100600,line_category,inconsistent_category,Licensing,LICENSING,low,
+10,INVX-100723,line_category,inconsistent_category,Hardware,  Hardware ,low,
+10,INVX-101367,line_category,inconsistent_category,Licensing,  Licensing ,low,
+10,INVX-100605,line_category,inconsistent_category,Support,support,low,
+10,INVX-100870,line_category,inconsistent_category,Support,  Support ,low,
+10,INVX-101594,line_category,inconsistent_category,Hardware,Support_Services,low,
+10,INVX-100168,line_category,inconsistent_category,Consulting,Support_Services,low,
+10,INVX-100688,line_category,inconsistent_category,Support,support,low,
+10,INVX-101770,line_category,inconsistent_category,Consulting,  Consulting ,low,
+10,INVX-100431,line_category,inconsistent_category,Consulting,CONSULTING,low,
+10,INVX-101266,line_category,inconsistent_category,Licensing,LICENSING,low,
+10,INVX-100542,invoice_date,invalid_date,2025-01-22,2026-02-31,high,
+10,INVX-100743,invoice_date,inconsistent_date_format,2026-05-21,21/05/2026,medium,
+10,INVX-100529,invoice_date,invalid_date,2025-12-06,2026-02-31,high,
+10,INVX-101365,invoice_date,inconsistent_date_format,2025-12-19,19/12/2025,medium,
+10,INVX-101526,invoice_date,inconsistent_date_format,2026-03-31,31/03/2026,medium,
+10,INVX-101741,invoice_date,inconsistent_date_format,2026-01-31,31/01/2026,medium,
+10,INVX-100586,invoice_date,inconsistent_date_format,2025-08-30,30/08/2025,medium,
+10,INVX-100679,invoice_date,invalid_date,2025-09-19,2026-02-31,high,
+10,INVX-101409,invoice_date,inconsistent_date_format,2026-01-28,28/01/2026,medium,
+10,INVX-100220,invoice_date,inconsistent_date_format,2025-03-31,31/03/2025,medium,
+10,INVX-100878,invoice_date,invalid_date,2025-01-11,2025-14-05,high,
+10,INVX-101335,invoice_date,invalid_date,2026-10-20,2025-14-05,high,
+10,INVX-100822,invoice_date,invalid_date,2026-10-07,2026-02-31,high,
+10,INVX-100017,invoice_date,inconsistent_date_format,2025-11-04,04/11/2025,medium,
+10,INVX-100832,invoice_date,invalid_date,2026-04-22,not-a-date,high,
+10,INVX-100037,invoice_date,inconsistent_date_format,2025-10-08,08/10/2025,medium,
+10,INVX-100091,invoice_date,inconsistent_date_format,2025-06-30,30/06/2025,medium,
+10,INVX-100764,invoice_date,inconsistent_date_format,2025-08-25,25/08/2025,medium,
+10,INVX-101744,invoice_date,inconsistent_date_format,2026-02-26,26/02/2026,medium,
+10,INVX-100933,invoice_date,invalid_date,2025-06-25,not-a-date,high,
+10,INVX-100083,invoice_date,invalid_date,2025-03-01,not-a-date,high,
+10,INVX-101315,invoice_date,inconsistent_date_format,2025-12-04,04/12/2025,medium,
+10,INVX-100845,invoice_date,inconsistent_date_format,2025-06-17,17/06/2025,medium,
+10,INVX-100330,invoice_date,inconsistent_date_format,2025-03-18,18/03/2025,medium,
+10,INVX-100986,invoice_date,inconsistent_date_format,2026-06-18,18/06/2026,medium,
+10,INVX-101359,unit_price_usd,mixed_data_type,238.76,N/A,high,
+10,INVX-100553,unit_price_usd,mixed_data_type,167.25,TBD,high,
+10,INVX-101110,unit_price_usd,mixed_data_type,431.66,N/A,high,
+10,INVX-100606,unit_price_usd,numeric_sentinel,249.98,-999,high,
+10,INVX-101591,unit_price_usd,mixed_data_type,158.32,N/A,high,
+10,INVX-101535,unit_price_usd,mixed_data_type,214.85,TBD,high,
+10,INVX-101280,unit_price_usd,mixed_data_type,330.75,N/A,high,
+10,INVX-100008,unit_price_usd,mixed_data_type,140.64,TBD,high,
+10,INVX-100732,unit_price_usd,mixed_data_type,65.49,TBD,high,
+10,INVX-100273,unit_price_usd,numeric_sentinel,333.39,-999,high,
+10,INVX-100889,unit_price_usd,mixed_data_type,205.83,N/A,high,
+10,INVX-100677,unit_price_usd,mixed_data_type,480.62,N/A,high,
+10,INVX-100966,unit_price_usd,numeric_sentinel,365.85,-999,high,
+10,INVX-101057,unit_price_usd,mixed_data_type,419.74,N/A,high,
+10,INVX-100662,unit_price_usd,mixed_data_type,143.67,N/A,high,
+10,INVX-100587,unit_price_usd,mixed_data_type,114.94,TBD,high,
+10,INVX-101720,unit_price_usd,mixed_data_type,197.61,N/A,high,
+10,INVX-101661,unit_price_usd,mixed_data_type,107.15,N/A,high,
+10,INVX-100036,unit_price_usd,mixed_data_type,282.47,N/A,high,
+10,INVX-100750,unit_price_usd,mixed_data_type,277.54,TBD,high,
+10,INVX-100304,quantity,outlier_suspicious,8,3765,warning,Unusually high B2B quantity
+10,INVX-100128,quantity,outlier_suspicious,24,3952,warning,Unusually high B2B quantity
+10,INVX-101196,quantity,outlier_suspicious,6,4773,warning,Unusually high B2B quantity
+10,INVX-100823,quantity,outlier_suspicious,16,4545,warning,Unusually high B2B quantity
+10,INVX-100646,quantity,outlier_suspicious,13,4341,warning,Unusually high B2B quantity
+10,INVX-100839,quantity,outlier_suspicious,35,2729,warning,Unusually high B2B quantity
+10,INVX-101697,quantity,outlier_suspicious,4,2519,warning,Unusually high B2B quantity
+10,INVX-100696,quantity,outlier_suspicious,25,4688,warning,Unusually high B2B quantity
+10,INVX-100458,quantity,outlier_suspicious,40,2875,warning,Unusually high B2B quantity
+10,INVX-101090,quantity,outlier_suspicious,4,2767,warning,Unusually high B2B quantity
+10,INVX-100370,quantity,outlier_suspicious,42,2663,warning,Unusually high B2B quantity
+10,INVX-100739,quantity,outlier_suspicious,18,2935,warning,Unusually high B2B quantity
+10,INVX-100968,discount_pct,outlier_definitively_invalid,10,-35.0,critical,Impossible percentage
+10,INVX-101268,discount_pct,outlier_definitively_invalid,0,-35.0,critical,Impossible percentage
+10,INVX-101154,discount_pct,outlier_definitively_invalid,5,200.0,critical,Impossible percentage
+10,INVX-100380,discount_pct,outlier_definitively_invalid,15,200.0,critical,Impossible percentage
+10,INVX-101176,discount_pct,outlier_definitively_invalid,15,-35.0,critical,Impossible percentage
+10,INVX-100336,discount_pct,outlier_definitively_invalid,10,-35.0,critical,Impossible percentage
+10,INVX-101615,discount_pct,outlier_definitively_invalid,10,125.0,critical,Impossible percentage
+10,INVX-101484,discount_pct,outlier_definitively_invalid,15,-35.0,critical,Impossible percentage
+10,INVX-100453,discount_pct,outlier_definitively_invalid,5,-35.0,critical,Impossible percentage
+10,INVX-100301,discount_pct,outlier_definitively_invalid,15,125.0,critical,Impossible percentage
+10,INVX-101458,discount_pct,outlier_definitively_invalid,5,200.0,critical,Impossible percentage
+10,INVX-100588,discount_pct,outlier_definitively_invalid,0,-35.0,critical,Impossible percentage
+10,INVX-100659,due_days,negative_impossible_duration,60,-60,high,
+10,INVX-101261,due_days,negative_impossible_duration,45,-45,high,
+10,INVX-100104,due_days,negative_impossible_duration,30,-30,high,
+10,INVX-100390,due_days,negative_impossible_duration,15,-15,high,
+10,INVX-100386,due_days,negative_impossible_duration,60,-60,high,
+10,INVX-100355,due_days,negative_impossible_duration,15,-15,high,
+10,INVX-100829,due_days,negative_impossible_duration,60,-60,high,
+10,INVX-100108,due_days,negative_impossible_duration,15,-15,high,
+10,INVX-101454,due_days,negative_impossible_duration,15,-15,high,
+10,INVX-100049,due_days,negative_impossible_duration,60,-60,high,
+10,INVX-100619,due_days,negative_impossible_duration,60,-60,high,
+10,INVX-101094,due_days,negative_impossible_duration,30,-30,high,
+10,INVX-100874,due_days,negative_impossible_duration,30,-30,high,
+10,INVX-100570,due_days,negative_impossible_duration,45,-45,high,
+10,INVX-101375,due_days,negative_impossible_duration,45,-45,high,
+10,INVX-100409,total_usd,broken_calculation,5270.68,5370.67,high,
+10,INVX-101302,total_usd,broken_calculation,9495.94,9450.44,high,
+10,INVX-101084,total_usd,broken_calculation,640.28,890.28,high,
+10,INVX-100671,total_usd,broken_calculation,4504.89,4459.39,high,
+10,INVX-101560,total_usd,broken_calculation,1805.52,1905.51,high,
+10,INVX-100860,total_usd,broken_calculation,8050.64,8005.14,high,
+10,INVX-100298,total_usd,broken_calculation,415.01,665.01,high,
+10,INVX-101676,total_usd,broken_calculation,12867.92,12967.91,high,
+10,INVX-100066,total_usd,broken_calculation,11012.32,10966.82,high,
+10,INVX-100179,total_usd,broken_calculation,9731.08,9981.08,high,
+10,INVX-100727,total_usd,broken_calculation,8418.52,8518.51,high,
+10,INVX-100719,total_usd,broken_calculation,12407.96,12362.46,high,
+10,INVX-100316,total_usd,broken_calculation,6342.63,6442.62,high,
+10,INVX-100240,total_usd,broken_calculation,7893.55,7848.05,high,
+10,INVX-100265,total_usd,broken_calculation,12143.74,12393.74,high,
+10,INVX-100614,total_usd,broken_calculation,1840.78,2090.78,high,
+10,INVX-101047,total_usd,broken_calculation,13733.18,13687.68,high,
+10,INVX-100284,total_usd,broken_calculation,598.99,848.99,high,
+10,INVX-100970,total_usd,broken_calculation,11648.52,11898.52,high,
+10,INVX-101099,total_usd,broken_calculation,7916.92,8016.91,high,
+10,INVX-100834,is_paid,invalid_boolean,True,pending,medium,
+10,INVX-100012,is_paid,invalid_boolean,True,pending,medium,
+10,INVX-100135,is_paid,invalid_boolean,False,Paid?,medium,
+10,INVX-100033,is_paid,invalid_boolean,False,Paid?,medium,
+10,INVX-100295,is_paid,invalid_boolean,False,2,medium,
+10,INVX-100520,is_paid,invalid_boolean,True,2,medium,
+10,INVX-101146,is_paid,invalid_boolean,True,2,medium,
+10,INVX-101330,is_paid,invalid_boolean,False,Y/N,medium,
+10,INVX-100314,is_paid,invalid_boolean,True,Y/N,medium,
+10,INVX-100151,is_paid,invalid_boolean,True,pending,medium,
+10,INVX-100443,is_paid,invalid_boolean,False,Paid?,medium,
+10,INVX-101415,is_paid,invalid_boolean,True,Paid?,medium,
+10,INVX-101327,is_paid,invalid_boolean,True,Paid?,medium,
+10,INVX-101776,is_paid,invalid_boolean,False,Paid?,medium,
+10,INVX-100394,is_paid,invalid_boolean,True,Y/N,medium,
+10,INVX-100756,client_id,referential_integrity_violation,CLI-0155,CLI-9555,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-100730,client_id,referential_integrity_violation,CLI-0044,CLI-9352,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101751,client_id,referential_integrity_violation,CLI-0164,CLI-9424,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101373,client_id,referential_integrity_violation,CLI-0058,CLI-9243,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-100881,client_id,referential_integrity_violation,CLI-0137,CLI-9875,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-100357,client_id,referential_integrity_violation,CLI-0053,CLI-9518,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101247,client_id,referential_integrity_violation,CLI-0200,CLI-9632,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101438,client_id,referential_integrity_violation,CLI-0173,CLI-9474,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101029,client_id,referential_integrity_violation,CLI-0079,CLI-9561,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101472,client_id,referential_integrity_violation,CLI-0059,CLI-9060,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101356,client_id,referential_integrity_violation,CLI-0016,CLI-9630,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-100132,client_id,referential_integrity_violation,CLI-0198,CLI-9689,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101580,client_id,referential_integrity_violation,CLI-0097,CLI-9171,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101694,client_id,referential_integrity_violation,CLI-0174,CLI-9032,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101422,client_id,referential_integrity_violation,CLI-0134,CLI-9977,high,Client ID outside CLI-0001..CLI-0200
+10,INVX-101486,subtotal_usd,inconsistent_units_formatting,13988.56,"$13,988.56",low,
+10,INVX-101703,subtotal_usd,inconsistent_units_formatting,4291.43,"$4,291.43",low,
+10,INVX-100235,subtotal_usd,inconsistent_units_formatting,1090.81,"$1,090.81",low,
+10,INVX-101791,subtotal_usd,inconsistent_units_formatting,2759.96,"$2,759.96",low,
+10,INVX-101774,subtotal_usd,inconsistent_units_formatting,720.58,$720.58,low,
+10,INVX-100350,subtotal_usd,inconsistent_units_formatting,6040.73,"$6,040.73",low,
+10,INVX-101148,subtotal_usd,inconsistent_units_formatting,6530.96,"$6,530.96",low,
+10,INVX-101019,subtotal_usd,inconsistent_units_formatting,4574.79,"$4,574.79",low,
+10,INVX-101285,subtotal_usd,inconsistent_units_formatting,5490.0,"$5,490.00",low,
+10,INVX-101117,subtotal_usd,inconsistent_units_formatting,4876.96,"$4,876.96",low,
+10,INVX-101663,subtotal_usd,inconsistent_units_formatting,5850.54,"$5,850.54",low,
+10,INVX-100859,subtotal_usd,inconsistent_units_formatting,1047.38,"$1,047.38",low,
+10,INVX-101245,subtotal_usd,inconsistent_units_formatting,2138.4,"$2,138.40",low,
+10,INVX-101349,subtotal_usd,inconsistent_units_formatting,575.59,$575.59,low,
+10,INVX-100629,subtotal_usd,inconsistent_units_formatting,3978.31,"$3,978.31",low,
+10,INVX-100656,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-100169,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-100351,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-101198,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-100507,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-101790,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-100395,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-101135,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-100492,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
+10,INVX-101533,ALL_COLUMNS,duplicate_row,1 occurrence,2 occurrences,high,Exact duplicate row appended
